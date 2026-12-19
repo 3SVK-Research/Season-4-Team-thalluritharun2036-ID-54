@@ -1,0 +1,88 @@
+.grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+  margin:20px 0 24px;
+}
+.checklist {
+  padding:clamp(18px,2.6vw,30px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--gloss-surface);
+  box-shadow:var(--gloss-shadow);
+  min-width:0;
+}
+.header {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.header h2 {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:650;
+  font-size:1.15rem;
+  letter-spacing:-.025em;
+}
+.header h2 svg { color:var(--accent); flex-shrink:0; }
+.header p { margin:7px 0 0; font-size:.82rem; color:var(--muted); line-height:1.5; }
+.header button {
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  width:34px;
+  height:34px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  color:var(--accent);
+}
+.header button:hover:not(:disabled) { background:var(--inset); }
+.header button:disabled { opacity:.45; cursor:default; }
+.progress { display:flex; align-items:center; gap:12px; margin:17px 0 9px; }
+.progress span { color:var(--muted); font-size:.78rem; white-space:nowrap; }
+.progress strong { color:var(--ink); }
+.progress progress {
+  appearance:none;
+  width:100%;
+  flex:1;
+  min-width:0;
+  height:6px;
+  color:var(--accent);
+  background:var(--inset);
+  border:0;
+  border-radius:99px;
+  overflow:hidden;
+}
+.progress progress::-webkit-progress-bar { background:var(--inset); }
+.progress progress::-webkit-progress-value { background:var(--accent); border-radius:99px; }
+.progress progress::-moz-progress-bar { background:var(--accent); border-radius:99px; }
+.items { list-style:none; padding:0; margin:0; }
+.items li + li { border-top:1px solid var(--line); }
+.items label {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:12px 0;
+  cursor:pointer;
+}
+.items input {
+  appearance:auto;
+  accent-color:var(--accent);
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+  margin-top:2px;
+}
+.items strong { display:block; font-size:.86rem; font-weight:600; }
+.items small { display:block; margin-top:3px; color:var(--muted); font-size:.77rem; line-height:1.4; }
+.items label:has(input:checked) strong { color:var(--accent); }
+.items label:focus-within { outline:2px solid var(--focus); outline-offset:2px; border-radius:4px; }
+@media(max-width:1050px) {
+  .grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .checklist { background:var(--surface); }
+}

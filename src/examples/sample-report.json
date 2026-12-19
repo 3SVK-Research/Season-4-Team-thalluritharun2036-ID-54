@@ -1,0 +1,555 @@
+{
+  "schema_version": "1",
+  "engine_version": "0.2.0",
+  "policy_version": "multi-ecosystem-v2",
+  "repository": "pypa/sampleproject",
+  "commit": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+  "profile": {
+    "kind": "software",
+    "ecosystems": [
+      "Python"
+    ],
+    "manifests": [
+      "pyproject.toml"
+    ],
+    "analysis_scope": "Repository-wide static signals; bounded parsing of recognized manifests, including nested projects.",
+    "has_data_files": false,
+    "dependency_parsers": [
+      {
+        "path": "pyproject.toml",
+        "ecosystem": "Python",
+        "complete": true,
+        "note": ""
+      }
+    ]
+  },
+  "score": 32.0,
+  "coverage": 85.0,
+  "possible_max": 47.0,
+  "provisional": false,
+  "categories": {
+    "Documentation": {
+      "score": 50.0,
+      "coverage": 100.0,
+      "possible_max": 50.0,
+      "provisional": false
+    },
+    "Environment": {
+      "score": 25.0,
+      "coverage": 100.0,
+      "possible_max": 25.0,
+      "provisional": false
+    },
+    "Execution": {
+      "score": 40.0,
+      "coverage": 100.0,
+      "possible_max": 40.0,
+      "provisional": false
+    },
+    "Data provenance": {
+      "score": 0.0,
+      "coverage": 0.0,
+      "possible_max": 100.0,
+      "provisional": true
+    },
+    "Verification": {
+      "score": 33.3,
+      "coverage": 100.0,
+      "possible_max": 33.3,
+      "provisional": false
+    },
+    "Traceability": {
+      "score": 40.0,
+      "coverage": 100.0,
+      "possible_max": 40.0,
+      "provisional": false
+    }
+  },
+  "results": [
+    {
+      "rule_id": "DOC01",
+      "category": "Documentation",
+      "weight": 4,
+      "title": "README present",
+      "status": "PASS",
+      "severity": "Medium",
+      "confidence": "High",
+      "confidence_reason": "File presence is a static signal; its behavior was not verified.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 1,
+          "excerpt": "# A sample Python project",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/README.md#L1"
+        }
+      ],
+      "recommendation": "Criterion detected. Keep this evidence current as the project changes.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "DOC02",
+      "category": "Documentation",
+      "weight": 6,
+      "title": "Project purpose documented",
+      "status": "PASS",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "confidence_reason": "A documented text pattern matched; semantic correctness was not verified.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "excerpt": "[The source for this project is available here][src].",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/README.md#L13"
+        }
+      ],
+      "recommendation": "Criterion detected. Keep this evidence current as the project changes.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "DOC03",
+      "category": "Documentation",
+      "weight": 10,
+      "title": "Installation documented",
+      "status": "FAIL",
+      "severity": "High",
+      "confidence": "Moderate",
+      "confidence_reason": "No supported pattern found in the inspected repository documentation.",
+      "evidence": [],
+      "recommendation": "Document installation and setup steps.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "ENV01",
+      "category": "Environment",
+      "weight": 5,
+      "title": "Dependency manifest present",
+      "status": "PASS",
+      "severity": "Medium",
+      "confidence": "High",
+      "confidence_reason": "File presence is a static signal; its behavior was not verified.",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 1,
+          "excerpt": "# Guide (user-friendly):",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml#L1"
+        }
+      ],
+      "recommendation": "Criterion detected. Keep this evidence current as the project changes.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "ENV02",
+      "category": "Environment",
+      "weight": 7,
+      "title": "Dependency versions constrained",
+      "status": "FAIL",
+      "severity": "High",
+      "confidence": "High",
+      "confidence_reason": "Static version constraints inspected across all recognized manifests; dependency resolution was not attempted.",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 119,
+          "excerpt": "dependencies = [\"peppercorn\"]",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml#L119"
+        },
+        {
+          "path": "pyproject.toml",
+          "line": 131,
+          "excerpt": "dev = [\"check-manifest\"]",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml#L131"
+        },
+        {
+          "path": "pyproject.toml",
+          "line": 132,
+          "excerpt": "test = [\"coverage\"]",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml#L132"
+        }
+      ],
+      "recommendation": "Declare tested version constraints for every supported dependency entry.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "ENV03",
+      "category": "Environment",
+      "weight": 8,
+      "title": "Resolution artifacts or pinned environment",
+      "status": "FAIL",
+      "severity": "High",
+      "confidence": "High",
+      "confidence_reason": "A detected project has no local resolution artifact and its direct dependencies are not all exactly pinned.",
+      "evidence": [],
+      "recommendation": "Include a package lockfile, resolution record, or exact dependency pins for each detected project; verify freshness separately.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "RUN01",
+      "category": "Execution",
+      "weight": 8,
+      "title": "Execution command documented",
+      "status": "PASS",
+      "severity": "High",
+      "confidence": "Moderate",
+      "confidence_reason": "A documented text pattern matched; semantic correctness was not verified.",
+      "evidence": [
+        {
+          "path": "LICENSE.txt",
+          "line": 1,
+          "excerpt": "Copyright (c) 2016 The Python Packaging Authority (PyPA)",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/LICENSE.txt#L1"
+        }
+      ],
+      "recommendation": "Criterion detected. Keep this evidence current as the project changes.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "RUN02",
+      "category": "Execution",
+      "weight": 6,
+      "title": "Entry point resolves",
+      "status": "FAIL",
+      "severity": "Medium",
+      "confidence": "High",
+      "confidence_reason": "No supported documented command could be linked to a repository script, task, or build target. Unsupported command forms may be missed.",
+      "evidence": [],
+      "recommendation": "Document a script, declared package task, or native build target present in the repository.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "RUN03",
+      "category": "Execution",
+      "weight": 6,
+      "title": "Expected output documented",
+      "status": "FAIL",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "confidence_reason": "No supported pattern found in the inspected repository documentation.",
+      "evidence": [],
+      "recommendation": "Describe expected output, generated files, or sample output.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "DATA01",
+      "category": "Data provenance",
+      "weight": 5,
+      "title": "Dataset source documented",
+      "status": "UNKNOWN",
+      "severity": "Medium",
+      "confidence": "Not assessed",
+      "confidence_reason": "Dataset applicability is not established; absence of documentation is not proof of inapplicability.",
+      "evidence": [],
+      "recommendation": "Document a dataset source URL, DOI, or dataset identifier.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "DATA02",
+      "category": "Data provenance",
+      "weight": 5,
+      "title": "Data acquisition documented",
+      "status": "UNKNOWN",
+      "severity": "Medium",
+      "confidence": "Not assessed",
+      "confidence_reason": "Dataset applicability is not established; absence of documentation is not proof of inapplicability.",
+      "evidence": [],
+      "recommendation": "Explain how to download, obtain, or generate the dataset.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "DATA03",
+      "category": "Data provenance",
+      "weight": 5,
+      "title": "Data preparation documented",
+      "status": "UNKNOWN",
+      "severity": "Medium",
+      "confidence": "Not assessed",
+      "confidence_reason": "Dataset applicability is not established; absence of documentation is not proof of inapplicability.",
+      "evidence": [],
+      "recommendation": "Explain dataset preparation, preprocessing, or splitting.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "TEST01",
+      "category": "Verification",
+      "weight": 5,
+      "title": "Test artifacts present",
+      "status": "PASS",
+      "severity": "Medium",
+      "confidence": "High",
+      "confidence_reason": "File presence is a static signal; its behavior was not verified.",
+      "evidence": [
+        {
+          "path": "tests/__init__.py",
+          "line": null,
+          "excerpt": "",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/tests/__init__.py"
+        }
+      ],
+      "recommendation": "Criterion detected. Keep this evidence current as the project changes.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "TEST02",
+      "category": "Verification",
+      "weight": 5,
+      "title": "Validation command documented",
+      "status": "FAIL",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "confidence_reason": "No supported pattern found in the inspected repository documentation.",
+      "evidence": [],
+      "recommendation": "Document the command used to test, validate, or evaluate this project.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "TEST03",
+      "category": "Verification",
+      "weight": 5,
+      "title": "Expected results documented",
+      "status": "FAIL",
+      "severity": "Medium",
+      "confidence": "Moderate",
+      "confidence_reason": "No supported pattern found in the inspected repository documentation.",
+      "evidence": [],
+      "recommendation": "Document a baseline, expected metric, tolerance, or acceptance criterion.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "TRACE01",
+      "category": "Traceability",
+      "weight": 4,
+      "title": "License information present",
+      "status": "PASS",
+      "severity": "Medium",
+      "confidence": "High",
+      "confidence_reason": "File presence is a static signal; its behavior was not verified.",
+      "evidence": [
+        {
+          "path": "LICENSE.txt",
+          "line": 1,
+          "excerpt": "Copyright (c) 2016 The Python Packaging Authority (PyPA)",
+          "blob": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/LICENSE.txt#L1"
+        }
+      ],
+      "recommendation": "Criterion detected. Keep this evidence current as the project changes.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "TRACE02",
+      "category": "Traceability",
+      "weight": 3,
+      "title": "Attribution or citation documented",
+      "status": "FAIL",
+      "severity": "Low",
+      "confidence": "Moderate",
+      "confidence_reason": "No supported pattern found in the inspected repository documentation.",
+      "evidence": [],
+      "recommendation": "Add citation metadata, author/contributor attribution, or maintainer information.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    },
+    {
+      "rule_id": "TRACE03",
+      "category": "Traceability",
+      "weight": 3,
+      "title": "Version history documented",
+      "status": "FAIL",
+      "severity": "Low",
+      "confidence": "Moderate",
+      "confidence_reason": "No supported pattern found in the inspected repository documentation.",
+      "evidence": [],
+      "recommendation": "Include a changelog, release notes, or documented version.",
+      "searched_scope": "Repository-wide documentation and recognized manifests, including nested projects; generated/vendor folders excluded; file/time limits apply."
+    }
+  ],
+  "manifest": {
+    "tree_complete": true,
+    "files_inspected": 3,
+    "paths_discovered": 12,
+    "skipped": {}
+  },
+  "limitations": [
+    "Static readiness signals only: code, tests, installation, data access, and research results were not executed or verified.",
+    "All repository languages are accepted. Dependency parsing is bounded; unsupported formats are unknown. Documentation patterns can miss equivalent wording.",
+    "Weights and the 80% provisional threshold are product choices, not a validated scientific metric."
+  ],
+  "mode": "ai",
+  "setup_sources": [
+    {
+      "path": "pyproject.toml",
+      "line": null,
+      "text": "Use a Python version matching >=3.9.",
+      "command": null,
+      "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml",
+      "title": "Install a compatible Python version",
+      "stage": "prerequisites",
+      "directory": ".",
+      "origin": "detected"
+    },
+    {
+      "path": "pyproject.toml",
+      "line": null,
+      "text": "Install Python, create a virtual environment, and activate it for your shell before installing dependencies.",
+      "command": "python -m venv .venv",
+      "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml",
+      "title": "Create a Python virtual environment",
+      "stage": "prerequisites",
+      "directory": ".",
+      "origin": "inferred"
+    },
+    {
+      "path": "pyproject.toml",
+      "line": null,
+      "text": "Run this with the virtual environment active to install the declared packages.",
+      "command": "python -m pip install .",
+      "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml",
+      "title": "Install Python dependencies",
+      "stage": "dependencies",
+      "directory": ".",
+      "origin": "inferred"
+    },
+    {
+      "path": "pyproject.toml",
+      "line": null,
+      "text": "After installing the project, choose a declared console command for your task. Available commands include sample.",
+      "command": null,
+      "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml",
+      "title": "Use the packaged Python commands",
+      "stage": "launch",
+      "directory": ".",
+      "origin": "detected"
+    },
+    {
+      "path": "README.md",
+      "line": 10,
+      "text": "development as a whole. For example, it does not provide guidance or tool",
+      "command": null,
+      "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/README.md#L10"
+    }
+  ],
+  "ai_review": {
+    "model": "gemini-3.5-flash",
+    "findings": [
+      {
+        "rule_id": "DOC03",
+        "explanation": "The repository documentation does not contain clear installation and setup instructions.",
+        "suggestion": "Add explicit installation steps to the documentation."
+      },
+      {
+        "rule_id": "ENV02",
+        "explanation": "Dependencies listed in pyproject.toml like peppercorn and check-manifest lack explicit version bounds.",
+        "suggestion": "Specify tested version constraints for all declared dependencies."
+      },
+      {
+        "rule_id": "ENV03",
+        "explanation": "No resolution lockfile or exact pins were found for the project's direct dependencies.",
+        "suggestion": "Provide a lockfile or exact version pins for predictable builds."
+      },
+      {
+        "rule_id": "RUN02",
+        "explanation": "No documented command could be linked to an executable repository target.",
+        "suggestion": "Document entry point commands or build targets present in the repository."
+      },
+      {
+        "rule_id": "RUN03",
+        "explanation": "The repository documentation does not describe the expected output or generated files.",
+        "suggestion": "Document the expected console output or results produced by running the project."
+      },
+      {
+        "rule_id": "DATA01",
+        "explanation": "Dataset applicability is not established; absence of documentation is not proof of inapplicability.",
+        "suggestion": "Document a dataset source URL, DOI, or dataset identifier."
+      },
+      {
+        "rule_id": "DATA02",
+        "explanation": "Dataset applicability is not established; absence of documentation is not proof of inapplicability.",
+        "suggestion": "Explain how to download, obtain, or generate the dataset."
+      },
+      {
+        "rule_id": "DATA03",
+        "explanation": "Dataset applicability is not established; absence of documentation is not proof of inapplicability.",
+        "suggestion": "Explain dataset preparation, preprocessing, or splitting."
+      },
+      {
+        "rule_id": "TEST02",
+        "explanation": "No validation or test commands are documented in the repository.",
+        "suggestion": "Document the command used to execute tests or evaluate the project."
+      },
+      {
+        "rule_id": "TEST03",
+        "explanation": "The repository lacks documented expected test results or metrics.",
+        "suggestion": "Document baseline metrics or expected outcomes for tests."
+      },
+      {
+        "rule_id": "TRACE02",
+        "explanation": "No attribution, author details, or citation metadata were found in the documentation.",
+        "suggestion": "Include citation metadata or author attribution in the documentation."
+      },
+      {
+        "rule_id": "TRACE03",
+        "explanation": "No documented version history or changelog was found in the project documentation.",
+        "suggestion": "Add a changelog or release notes documenting version history."
+      }
+    ],
+    "installation_guide": {
+      "steps": [
+        {
+          "title": "Install a compatible Python version",
+          "instruction": "Ensure you have a Python version matching >=3.9 installed on your system.",
+          "source": "pyproject.toml",
+          "line": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml",
+          "command": null,
+          "stage": "prerequisites",
+          "origin": "detected",
+          "directory": "."
+        },
+        {
+          "title": "Create a Python virtual environment",
+          "instruction": "Create a virtual environment and activate it for your shell before installing dependencies.",
+          "source": "pyproject.toml",
+          "line": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml",
+          "command": "python -m venv .venv",
+          "stage": "prerequisites",
+          "origin": "inferred",
+          "directory": "."
+        },
+        {
+          "title": "Install Python dependencies",
+          "instruction": "Run the pip install command with your virtual environment active to install declared packages.",
+          "source": "pyproject.toml",
+          "line": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml",
+          "command": "python -m pip install .",
+          "stage": "dependencies",
+          "origin": "inferred",
+          "directory": "."
+        },
+        {
+          "title": "Use the packaged Python commands",
+          "instruction": "After installation, execute one of the available console commands such as sample.",
+          "source": "pyproject.toml",
+          "line": null,
+          "url": "https://github.com/pypa/sampleproject/blob/621e4974ca25ce531773def586ba3ed8e736b3fc/pyproject.toml",
+          "command": null,
+          "stage": "launch",
+          "origin": "detected",
+          "directory": "."
+        }
+      ],
+      "gaps": [
+        "Which command should be used to run tests for verification?"
+      ]
+    }
+  }
+}
